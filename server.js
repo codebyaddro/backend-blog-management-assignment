@@ -11,3 +11,6 @@ app.use(notFound);
 app.listen(PORT, () => {
     console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
+
+
+// thing i can improve in this code ?

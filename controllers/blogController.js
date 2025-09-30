@@ -1,6 +1,6 @@
 const { Blog, blogs } = require("../models/blogModel");
 
-// Create Blog
+// create blog
 const createBlog = (req, res) => {
     const { title, content, author } = req.body;
     if (!title || !content || !author) {
@@ -13,12 +13,12 @@ const createBlog = (req, res) => {
     res.status(201).json({ message: "Blog created successfully", blog: newBlog });
 };
 
-// Get All Blogs
+// get all the blogs
 const getAllBlogs = (req, res) => {
     res.json({ message: "All blogs fetched successfully", blogs });
 };
 
-// Get Single Blog
+// get single blog
 const getBlogById = (req, res) => {
     const blog = blogs.find((b) => b.id === parseInt(req.params.id));
     if (!blog) return res.status(404).json({ message: "Blog not found" });
@@ -26,7 +26,7 @@ const getBlogById = (req, res) => {
     res.json({ message: "Blog fetched successfully", blog });
 };
 
-// Update Blog
+// update blog
 const updateBlog = (req, res) => {
     const blog = blogs.find((b) => b.id === parseInt(req.params.id));
     if (!blog) return res.status(404).json({ message: "Blog not found" });
@@ -38,7 +38,7 @@ const updateBlog = (req, res) => {
     res.json({ message: "Blog updated successfully", blog });
 };
 
-// Delete Blog
+// delete blog
 const deleteBlog = (req, res) => {
     const blogIndex = blogs.findIndex((b) => b.id === parseInt(req.params.id));
     if (blogIndex === -1) return res.status(404).json({ message: "Blog not found" });
